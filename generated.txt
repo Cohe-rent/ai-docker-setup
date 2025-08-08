@@ -1,37 +1,32 @@
-Here is a Docker installation bash script for Ubuntu 22.04:
-
+Here is the Docker installation bash script for Ubuntu 22.04:
 ```bash
 #!/bin/bash
 
 # Update the package list
 sudo apt update
 
-# Install required packages
-sudo apt install -y apt-transport-https ca-certificates curl software-properties-common
+# Install Docker Engine
+sudo apt install -y docker-ce
 
-# Add Docker repository
-curl -fsSL https://download.docker.com/linux/ubuntu/gpg | sudo apt-key add -
+# Install Docker CLI
+sudo apt install -y docker-ce-cli
 
-# Add Docker repository to sources list
-sudo add-apt-repository 'deb [arch=amd64] https://download.docker.com/linux/ubuntu focal stable'
+# Install Docker Compose plugin
+sudo apt install -y docker-compose
 
-# Update package list
-sudo apt update
-
-# Install Docker Engine, Docker CLI, and Docker Compose plugin
-sudo apt install -y docker-ce docker-ce-cli docker-compose-plugin
-
-# Start Docker service
-sudo systemctl start docker
-
-# Enable Docker service to start at boot
+# Enable the Docker service
 sudo systemctl enable docker
 
+# Start the Docker service
+sudo systemctl start docker
+
 # Verify Docker installation
-sudo docker --version
+docker --version
+
+# Verify Docker CLI installation
+docker version
 
 # Verify Docker Compose installation
-sudo docker-compose --version
+docker-compose --version
 ```
-
-You can save this script to a file (e.g., `install_docker.sh`), make it executable with `chmod +x install_docker.sh`, and then run it with `./install_docker.sh`.
+Note: You may need to add `sudo` to the beginning of each command if you're running the script as a non-root user.
